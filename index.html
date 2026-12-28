@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Organization & Architecture — 50 MCQs (EN / UZ)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --border: #1f2937;
+      --border-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.35);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.12);
+      --error-border: rgba(239, 68, 68, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stats-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-subtle);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .stat-correct { color: var(--success); }
+    .stat-wrong { color: var(--error); }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-subtle);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 26px 20px 80px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    select, .seg-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    select {
+      max-width: 100%;
+    }
+
+    select:hover, .seg-btn:hover {
+      border-color: var(--border-hover);
+    }
+
+    .seg-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .summary-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .summary-card.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .summary-score {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .summary-text {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .q-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .peek-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .peek-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .q-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-title-en {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .q-title-uz {
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .q-block {
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .opt-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .opt-en {
+      font-weight: 500;
+    }
+
+    .opt-uz {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--text-main);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--text-main);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .explanation.is-correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .explanation.is-wrong {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+    }
+
+    .exp-header {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-header.ok { color: var(--success); }
+    .exp-header.bad { color: var(--error); }
+
+    .exp-lang-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .lang-tag {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px; }
+      .brand-sub { display: none; }
+      .q-card { padding: 18px 16px; }
+      .stats-pill { padding: 5px 10px; font-size: 12px; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Computer Architecture — 50 MCQs</span>
+        <span class="brand-sub">Bilingual Study Mode • English & O‘zbekcha</span>
+      </div>
+
+      <div class="stats-pill" title="Results / Natijalar">
+        <span id="answeredCount">0/50</span>
+        <span>•</span>
+        <span class="stat-correct" id="correctCount">✓ 0</span>
+        <span class="stat-wrong" id="wrongCount">✕ 0</span>
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme / Mavzu">🌙</button>
+        <button class="icon-btn" id="resetBtn" title="Reset / Qayta boshlash">↻ Reset</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-bar">
+      <div class="controls-row">
+        <div class="filter-group">
+          <button class="seg-btn active" data-lang="both">EN + UZ (Ikkalasi)</button>
+          <button class="seg-btn" data-lang="en">Only EN (Imtihon rejimi)</button>
+          <button class="seg-btn" data-lang="uz">Faqat UZ</button>
+        </div>
+
+        <div class="filter-group">
+          <button class="seg-btn active" data-filter="all">All (50)</button>
+          <button class="seg-btn" data-filter="unanswered">Unanswered</button>
+          <button class="seg-btn" data-filter="wrong">Wrong</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <select id="topicSelect" aria-label="Filter by section">
+          <option value="all">All Topics / Barcha mavzular (50 questions)</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="summary-card" id="summaryCard">
+      <div class="summary-score" id="finalScore">0%</div>
+      <p class="summary-text" id="finalDetail">You answered 0 out of 50 correctly.</p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" id="retryWrongBtn">Retry Wrong / Xatolarni qayta ishlash</button>
+        <button class="icon-btn" id="resetAllFromSummary">Start Over / Noldan boshlash</button>
+      </div>
+    </section>
+
+    <div class="quiz-list" id="quizList"></div>
+  </main>
+
+  <script>
+    const questions = [
+  {
+    "id": 1,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "How many memory locations can be addressed with 16 address lines?",
+    "qUz": "16 ta manzil liniyasi bilan nechta xotira manzilini adreslash mumkin?",
+    "optsEn": [
+      "1,048,576",
+      "32,768",
+      "16,384",
+      "65,536"
+    ],
+    "optsUz": [
+      "1,048,576",
+      "32,768",
+      "16,384",
+      "65,536"
+    ],
+    "answer": 3,
+    "expEn": "With n address lines, a processor can address 2ⁿ unique locations: 2¹⁶ = 65,536 (64K).",
+    "expUz": "n ta manzil liniyasi bilan 2ⁿ ta manzilni ko‘rsatish mumkin: 2¹⁶ = 65,536 (64K)."
+  },
+  {
+    "id": 2,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "Which of the following is volatile memory?",
+    "qUz": "Quyidagilardan qaysi biri uchuvchan (volatile) xotira?",
+    "optsEn": [
+      "EPROM",
+      "ROM",
+      "RAM",
+      "Hard disk"
+    ],
+    "optsUz": [
+      "EPROM",
+      "ROM",
+      "RAM",
+      "Qattiq disk (Hard disk)"
+    ],
+    "answer": 2,
+    "expEn": "RAM (Random Access Memory) loses all stored data when power is turned off, making it volatile.",
+    "expUz": "RAM (operativ xotira) elektr ta’minoti uzilganda undagi ma’lumotlarni yo‘qotadi, shuning uchun u uchuvchan (volatile) xotira deyiladi."
+  },
+  {
+    "id": 3,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "Which register holds the address of the memory location to be accessed?",
+    "qUz": "Murojaat qilinadigan xotira katagining manzilini qaysi registr saqlaydi?",
+    "optsEn": [
+      "IR",
+      "MAR",
+      "Accumulator",
+      "MDR"
+    ],
+    "optsUz": [
+      "IR",
+      "MAR",
+      "Akkumulyator",
+      "MDR"
+    ],
+    "answer": 1,
+    "expEn": "MAR (Memory Address Register) holds the exact memory address that the CPU wants to read from or write to.",
+    "expUz": "MAR (Memory Address Register — xotira manzili registri) protsessor o‘qimoqchi yoki yozmoqchi bo‘lgan xotira katagi manzilini saqlaydi."
+  },
+  {
+    "id": 4,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "Which register holds the address of the next instruction to be executed?",
+    "qUz": "Keyingi bajariladigan buyruq manzilini saqlaydigan registr qaysi?",
+    "optsEn": [
+      "Instruction Register",
+      "Program Counter",
+      "Stack Pointer",
+      "Accumulator"
+    ],
+    "optsUz": [
+      "Instruction Register",
+      "Program Counter",
+      "Stack Pointer",
+      "Accumulator"
+    ],
+    "answer": 1,
+    "expEn": "The Program Counter (PC) keeps track of the memory address of the next instruction in sequence.",
+    "expUz": "Program Counter (PC — dastur hisoblagichi) navbatdagi bajariladigan buyruqning xotiradagi manzilini saqlaydi."
+  },
+  {
+    "id": 5,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "Which register temporarily holds data being transferred to or from memory?",
+    "qUz": "Xotiraga yoki xotiradan uzatilayotgan ma'lumotni qaysi registr vaqtincha saqlaydi?",
+    "optsEn": [
+      "PC",
+      "MDR",
+      "SP",
+      "MAR"
+    ],
+    "optsUz": [
+      "PC",
+      "MDR",
+      "SP",
+      "MAR"
+    ],
+    "answer": 1,
+    "expEn": "MDR (Memory Data Register), also called MBR, acts as a buffer holding data moving between the CPU and main memory.",
+    "expUz": "MDR (Memory Data Register — xotira ma’lumotlari registri) asosiy xotiraga yozilayotgan yoki undan o‘qilayotgan ma’lumotni vaqtincha saqlab turadi."
+  },
+  {
+    "id": 6,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "Which of these is measured in gigahertz (GHz)?",
+    "qUz": "Quyidagilardan qaysi biri gigagerts (GHz) da o'lchanadi?",
+    "optsEn": [
+      "Data bus width",
+      "Storage capacity",
+      "Screen resolution",
+      "Clock speed"
+    ],
+    "optsUz": [
+      "Ma'lumot shinasi kengligi",
+      "Saqlash hajmi",
+      "Ekran aniqligi (resolution)",
+      "Takt chastotasi"
+    ],
+    "answer": 3,
+    "expEn": "CPU clock speed (clock rate) is measured in hertz (MHz / GHz), indicating billions of clock cycles per second.",
+    "expUz": "Protsessorning takt chastotasi (clock speed) gertslarda (MHz / GHz) o‘lchanadi va soniyasiga necha milliard takt bajarilishini bildiradi."
+  },
+  {
+    "id": 7,
+    "secEn": "Digital Logic & Circuits",
+    "secUz": "Raqamli mantiq va sxemalar",
+    "qEn": "Which circuit selects one of many inputs and sends it to a single output?",
+    "qUz": "Qaysi sxema bir nechta kirishdan birini tanlab, bitta chiqishga uzatadi?",
+    "optsEn": [
+      "Multiplexer",
+      "Demultiplexer",
+      "Encoder",
+      "Flip-flop"
+    ],
+    "optsUz": [
+      "Multipleksor (Multiplexer)",
+      "Demultipleksor",
+      "Shifrator (Encoder)",
+      "Trigger (Flip-flop)"
+    ],
+    "answer": 0,
+    "expEn": "A Multiplexer (MUX) is a data selector with 2ⁿ input lines, n select lines, and 1 output line.",
+    "expUz": "Multipleksor (MUX) — bu boshqaruv signallari asosida bir nechta kirish liniyasidan faqat bittasini tanlab, yagona chiqishga uzatuvchi sxema."
+  },
+  {
+    "id": 8,
+    "secEn": "Data Representation",
+    "secUz": "Ma'lumotlarni tasvirlash",
+    "qEn": "How many bits are there in one byte?",
+    "qUz": "Bir baytda nechta bit bor?",
+    "optsEn": [
+      "4",
+      "8",
+      "16",
+      "32"
+    ],
+    "optsUz": [
+      "4",
+      "8",
+      "16",
+      "32"
+    ],
+    "answer": 1,
+    "expEn": "One standard byte consists of 8 binary digits (bits).",
+    "expUz": "Standart 1 bayt 8 ta bitdan (ikkilik raqamdan) iborat."
+  },
+  {
+    "id": 9,
+    "secEn": "I/O & Bus Systems",
+    "secUz": "Kiritish-chiqarish (I/O) va shinalar",
+    "qEn": "Which technique transfers data between I/O devices and memory without continuous CPU involvement?",
+    "qUz": "Qaysi usul protsessorning doimiy ishtirokisiz I/O qurilma va xotira o'rtasida ma'lumot uzatadi?",
+    "optsEn": [
+      "DMA",
+      "Pipelining",
+      "Polling",
+      "Programmed I/O"
+    ],
+    "optsUz": [
+      "DMA",
+      "Pipelining",
+      "Polling",
+      "Programmed I/O"
+    ],
+    "answer": 0,
+    "expEn": "DMA (Direct Memory Access) allows a DMA controller to move blocks of data directly between I/O peripherals and RAM without tying up the CPU.",
+    "expUz": "DMA (Direct Memory Access — xotiraga to‘g‘ridan-to‘g‘ri murojaat) kontrolleri protsessorni band qilmasdan qurilma va RAM o‘rtasida katta ma’lumot bloklarini uzatadi."
+  },
+  {
+    "id": 10,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "In virtual memory, a page fault occurs when:",
+    "qUz": "Virtual xotirada page fault qachon yuz beradi?",
+    "optsEn": [
+      "The CPU completes an instruction",
+      "The required page is not in main memory",
+      "The required page is found in the cache",
+      "A register becomes empty"
+    ],
+    "optsUz": [
+      "Protsessor buyruqni tugatganda",
+      "Kerakli sahifa asosiy xotirada bo'lmaganda",
+      "Kerakli sahifa cache'da topilganda",
+      "Registr bo'shab qolganda"
+    ],
+    "answer": 1,
+    "expEn": "A page fault happens when a program accesses a virtual memory page that is not currently loaded in physical RAM, requiring the OS to fetch it from disk.",
+    "expUz": "Page fault — dastur murojaat qilgan sahifa (page) ayni damda asosiy operativ xotirada (RAM) mavjud bo‘lmaganda va uni diskdan yuklash kerak bo‘lganda yuz beradi."
+  },
+  {
+    "id": 11,
+    "secEn": "Pipelining & Architecture",
+    "secUz": "Konveyer (Pipelining) va arxitektura",
+    "qEn": "What is the technique of overlapping the execution of instructions called?",
+    "qUz": "Buyruqlar bajarilishini bir-biriga ustma-ust qo'yish texnikasi nima deyiladi?",
+    "optsEn": [
+      "Multiplexing",
+      "Pipelining",
+      "Paging",
+      "Caching"
+    ],
+    "optsUz": [
+      "Multiplexing",
+      "Pipelining (Konveyerlashtirish)",
+      "Paging",
+      "Caching"
+    ],
+    "answer": 1,
+    "expEn": "Instruction pipelining overlaps fetch, decode, and execute stages of multiple instructions simultaneously, boosting throughput.",
+    "expUz": "Pipelining (konveyerlashtirish) bir buyruq bajarilayotganda keyingisini dekodlash va uchinchisini o‘qish orqali protsessor unumdorligini oshiradi."
+  },
+  {
+    "id": 12,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "Which cache mapping technique allows a memory block to be placed in any cache line?",
+    "qUz": "Qaysi cache mapping usulida xotira bloki istalgan cache qatoriga joylashishi mumkin?",
+    "optsEn": [
+      "Fully associative mapping",
+      "Direct mapping",
+      "Set-associative mapping",
+      "Paged mapping"
+    ],
+    "optsUz": [
+      "Fully associative mapping",
+      "Direct mapping",
+      "Set-associative mapping",
+      "Paged mapping"
+    ],
+    "answer": 0,
+    "expEn": "In fully associative mapping, any block of main memory can be loaded into any free line of the cache.",
+    "expUz": "Fully associative mapping usulida asosiy xotiraning istalgan bloki cache xotirasining bo‘sh turgan har qanday qatoriga joylashtirilishi mumkin."
+  },
+  {
+    "id": 13,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "Which type of memory must be refreshed periodically?",
+    "qUz": "Qaysi xotira turi vaqti-vaqti bilan yangilab (refresh) turilishi kerak?",
+    "optsEn": [
+      "DRAM",
+      "Flash memory",
+      "ROM",
+      "SRAM"
+    ],
+    "optsUz": [
+      "DRAM",
+      "Flash xotira",
+      "ROM",
+      "SRAM"
+    ],
+    "answer": 0,
+    "expEn": "DRAM (Dynamic RAM) stores bits in tiny capacitors that leak charge over milliseconds, so it requires periodic refreshing.",
+    "expUz": "DRAM (dinamik operativ xotira) bitlarni kondensatorlarda saqlaydi; zaryad tez oqib ketishi sababli u millisoniyalar ichida qayta yangilanib (refresh) turishi shart."
+  },
+  {
+    "id": 14,
+    "secEn": "Instructions & Addressing Modes",
+    "secUz": "Buyruqlar va adreslash usullari",
+    "qEn": "Which type of instruction is MOV?",
+    "qUz": "MOV qaysi turdagi buyruq?",
+    "optsEn": [
+      "Logical",
+      "Arithmetic",
+      "Program control",
+      "Data transfer"
+    ],
+    "optsUz": [
+      "Mantiqiy",
+      "Arifmetik",
+      "Dastur boshqaruvi",
+      "Ma'lumot uzatish (Data transfer)"
+    ],
+    "answer": 3,
+    "expEn": "MOV (Move) copies data from a source operand to a destination operand, making it a data transfer instruction.",
+    "expUz": "MOV buyrug‘i ma’lumotni manbadan manzilga ko‘chiradi (nusxalaydi), shu sababli u ma’lumot uzatish (data transfer) buyrug‘i hisoblanadi."
+  },
+  {
+    "id": 15,
+    "secEn": "I/O & Bus Systems",
+    "secUz": "Kiritish-chiqarish (I/O) va shinalar",
+    "qEn": "Which bus is unidirectional in a typical processor?",
+    "qUz": "Odatdagi protsessorda qaysi shina bir yo'nalishli bo'ladi?",
+    "optsEn": [
+      "Data bus",
+      "Neither address nor data bus",
+      "Address bus",
+      "Both address and data buses"
+    ],
+    "optsUz": [
+      "Ma'lumot shinasi",
+      "Manzil shinasi ham, ma'lumot shinasi ham emas",
+      "Manzil shinasi (Address bus)",
+      "Manzil va ma'lumot shinalarining ikkalasi"
+    ],
+    "answer": 2,
+    "expEn": "The address bus is unidirectional because addresses flow only from the CPU to memory or I/O devices (whereas the data bus is bidirectional).",
+    "expUz": "Manzil shinasi (Address bus) bir yo‘nalishli bo‘ladi, chunki xotira manzillari faqat protsessordan xotira yoki qurilmalar tomon uzatiladi (ma’lumot shinasi esa ikki yo‘nalishli)."
+  },
+  {
+    "id": 16,
+    "secEn": "Data Representation",
+    "secUz": "Ma'lumotlarni tasvirlash",
+    "qEn": "What is the hexadecimal equivalent of binary 11111010?",
+    "qUz": "Ikkilik 11111010 sonining o'n oltilik ko'rinishi qanday?",
+    "optsEn": [
+      "F5",
+      "EA",
+      "FA",
+      "AF"
+    ],
+    "optsUz": [
+      "F5",
+      "EA",
+      "FA",
+      "AF"
+    ],
+    "answer": 2,
+    "expEn": "Split into 4-bit nibbles: 1111₂ = 15 = F₁₆, and 1010₂ = 10 = A₁₆ → FA₁₆.",
+    "expUz": "4 bitlik guruhlarga bo‘lamiz: 1111₂ = 15 = F₁₆ va 1010₂ = 10 = A₁₆ → natija FA₁₆."
+  },
+  {
+    "id": 17,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "Which memory can be erased using ultraviolet light?",
+    "qUz": "Qaysi xotirani ultrabinafsha nur yordamida o'chirish mumkin?",
+    "optsEn": [
+      "EEPROM",
+      "EPROM",
+      "SRAM",
+      "PROM"
+    ],
+    "optsUz": [
+      "EEPROM",
+      "EPROM",
+      "SRAM",
+      "PROM"
+    ],
+    "answer": 1,
+    "expEn": "EPROM (Erasable Programmable ROM) has a transparent quartz window on top so strong UV light can erase its contents (whereas EEPROM uses electrical signals).",
+    "expUz": "EPROM chipi ustida shaffof kvars oynacha bo‘lib, unga kuchli ultrabinafsha (UV) nur tushirish orqali xotira tozalanadi (EEPROM esa elektr signali bilan o‘chiriladi)."
+  },
+  {
+    "id": 18,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "What does CPI stand for in processor performance?",
+    "qUz": "Protsessor unumdorligida CPI nimani anglatadi?",
+    "optsEn": [
+      "Cycles Per Instruction",
+      "Cache Performance Index",
+      "Commands Per Interrupt",
+      "Calculations Per Input"
+    ],
+    "optsUz": [
+      "Cycles Per Instruction (har bir buyruqqa sarflanadigan taktlar soni)",
+      "Cache Performance Index",
+      "Commands Per Interrupt",
+      "Calculations Per Input"
+    ],
+    "answer": 0,
+    "expEn": "CPI stands for Cycles Per Instruction—the average number of clock cycles a CPU takes to execute one instruction.",
+    "expUz": "CPI — Cycles Per Instruction, ya’ni bitta buyruqni bajarish uchun o‘rtacha nechta protsessor takti sarflanishini bildiradi."
+  },
+  {
+    "id": 19,
+    "secEn": "Data Representation",
+    "secUz": "Ma'lumotlarni tasvirlash",
+    "qEn": "What is the 2's complement of 0101 (4-bit)?",
+    "qUz": "0101 (4 bit) sonining 2 ga to'ldiruvchi kodi (2's complement) qanday?",
+    "optsEn": [
+      "1011",
+      "1010",
+      "1101",
+      "0110"
+    ],
+    "optsUz": [
+      "1011",
+      "1010",
+      "1101",
+      "0110"
+    ],
+    "answer": 0,
+    "expEn": "Invert all bits of 0101 → 1010 (1's complement), then add 1 → 1010 + 1 = 1011.",
+    "expUz": "Barcha bitlarni teskarisiga o‘giramiz: 0101 → 1010 (1 ga to‘ldiruvchi), so‘ng 1 qo‘shamiz: 1010 + 1 = 1011."
+  },
+  {
+    "id": 20,
+    "secEn": "I/O & Bus Systems",
+    "secUz": "Kiritish-chiqarish (I/O) va shinalar",
+    "qEn": "Which of the following is an input device?",
+    "qUz": "Quyidagilardan qaysi biri kiritish qurilmasi?",
+    "optsEn": [
+      "Printer",
+      "Speaker",
+      "Scanner",
+      "Monitor"
+    ],
+    "optsUz": [
+      "Printer",
+      "Karnay",
+      "Skaner",
+      "Monitor"
+    ],
+    "answer": 2,
+    "expEn": "A scanner converts physical documents/images into digital input for the computer; printer, speaker, and monitor are output devices.",
+    "expUz": "Skaner qog‘ozdagi ma’lumotni kompyuterga kiritadi (input device); printer, karnay va monitor esa chiqarish qurilmalaridir."
+  },
+  {
+    "id": 21,
+    "secEn": "Instructions & Addressing Modes",
+    "secUz": "Buyruqlar va adreslash usullari",
+    "qEn": "The part of an instruction that specifies the operation to be performed is the:",
+    "qUz": "Buyruqning bajariladigan amalni ko'rsatuvchi qismi qaysi?",
+    "optsEn": [
+      "Label",
+      "Opcode",
+      "Operand",
+      "Address field"
+    ],
+    "optsUz": [
+      "Label",
+      "Opcode (Amal kodi)",
+      "Operand",
+      "Manzil maydoni"
+    ],
+    "answer": 1,
+    "expEn": "The Opcode (Operation Code) tells the CPU which operation (ADD, SUB, LOAD, MOV, etc.) to execute.",
+    "expUz": "Opcode (Operation Code — amal kodi) protsessorga aynan qaysi amalni (qo‘shish, ayirish, ko‘chirish) bajarish kerakligini bildiradi."
+  },
+  {
+    "id": 22,
+    "secEn": "Digital Logic & Circuits",
+    "secUz": "Raqamli mantiq va sxemalar",
+    "qEn": "A half adder produces which outputs?",
+    "qUz": "Yarim summator (half adder) qaysi chiqishlarni hosil qiladi?",
+    "optsEn": [
+      "Difference and Carry",
+      "Sum and Carry",
+      "Sum and Borrow",
+      "Product and Carry"
+    ],
+    "optsUz": [
+      "Ayirma va o‘tkazish",
+      "Yig‘indi (Sum) va o‘tkazish (Carry)",
+      "Yig‘indi va qarz",
+      "Ko‘paytma va o‘tkazish"
+    ],
+    "answer": 1,
+    "expEn": "A half adder adds two single binary digits (A and B) and outputs Sum (A ⊕ B) and Carry (A · B).",
+    "expUz": "Yarim summator (half adder) ikkita bir bitli sonni qo‘shib, Yig‘indi (Sum = A ⊕ B) va katta razryadga o‘tkazish (Carry = A · B) chiqishlarini beradi."
+  },
+  {
+    "id": 23,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "Which hardware unit translates virtual addresses into physical addresses?",
+    "qUz": "Virtual manzilni fizik manzilga qaysi apparat qurilmasi aylantiradi?",
+    "optsEn": [
+      "DMA controller",
+      "ALU",
+      "MMU",
+      "Decoder of opcode"
+    ],
+    "optsUz": [
+      "DMA kontrolleri",
+      "ALU",
+      "MMU (Xotirani boshqarish bloki)",
+      "Opcode dekoderi"
+    ],
+    "answer": 2,
+    "expEn": "The MMU (Memory Management Unit) handles virtual-to-physical address translation (often accelerated by the TLB) and memory protection.",
+    "expUz": "MMU (Memory Management Unit — xotirani boshqarish bloki) virtual manzillarni fizik RAM manzillariga o‘giradi va xotirani himoyalaydi."
+  },
+  {
+    "id": 24,
+    "secEn": "Pipelining & Architecture",
+    "secUz": "Konveyer (Pipelining) va arxitektura",
+    "qEn": "Which architecture uses separate memories for instructions and data?",
+    "qUz": "Qaysi arxitektura buyruqlar va ma'lumotlar uchun alohida xotiradan foydalanadi?",
+    "optsEn": [
+      "Von Neumann",
+      "Accumulator",
+      "Stack",
+      "Harvard"
+    ],
+    "optsUz": [
+      "Von Neumann",
+      "Accumulator",
+      "Stack",
+      "Harvard"
+    ],
+    "answer": 3,
+    "expEn": "Harvard architecture physically separates instruction memory and data memory with separate buses, allowing simultaneous instruction fetch and data access.",
+    "expUz": "Garvard (Harvard) arxitekturasida buyruqlar xotirasi va ma’lumotlar xotirasi alohida-alohida bo‘ladi, bu ularga bir vaqtning o‘zida murojaat qilish imkonini beradi."
+  },
+  {
+    "id": 25,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "Which memory technology is commonly used to build cache?",
+    "qUz": "Cache xotirani qurishda odatda qaysi xotira texnologiyasi ishlatiladi?",
+    "optsEn": [
+      "Magnetic disk",
+      "DRAM",
+      "SRAM",
+      "EPROM"
+    ],
+    "optsUz": [
+      "Magnit disk",
+      "DRAM",
+      "SRAM (Statik RAM)",
+      "EPROM"
+    ],
+    "answer": 2,
+    "expEn": "SRAM (Static RAM) uses flip-flops, requires no refresh cycles, and is fast enough to serve as CPU L1/L2/L3 cache.",
+    "expUz": "SRAM (Statik RAM) triggerlar asosida qurilgan bo‘lib, refresh talab qilmaydi va juda tezkor bo‘lgani uchun protsessor cache xotirasida ishlatiladi."
+  },
+  {
+    "id": 26,
+    "secEn": "I/O & Bus Systems",
+    "secUz": "Kiritish-chiqarish (I/O) va shinalar",
+    "qEn": "A signal sent by a device to get the CPU's attention is called:",
+    "qUz": "Protsessor e'tiborini tortish uchun qurilma yuboradigan signal nima deyiladi?",
+    "optsEn": [
+      "Clock pulse",
+      "Page fault",
+      "Opcode",
+      "Interrupt"
+    ],
+    "optsUz": [
+      "Clock pulse",
+      "Page fault",
+      "Opcode",
+      "Interrupt (Uzilish)"
+    ],
+    "answer": 3,
+    "expEn": "An Interrupt is an asynchronous signal from hardware or software alerting the CPU to pause its current task and service an event.",
+    "expUz": "Interrupt (uzilish) — tashqi qurilma yoki dastur tomonidan protsessorga joriy ishni vaqtincha to‘xtatib, muhim hodisaga xizmat ko‘rsatishni so‘rab yuboriladigan signal."
+  },
+  {
+    "id": 27,
+    "secEn": "Digital Logic & Circuits",
+    "secUz": "Raqamli mantiq va sxemalar",
+    "qEn": "Which of the following are universal gates?",
+    "qUz": "Quyidagilardan qaysilari universal mantiqiy elementlar?",
+    "optsEn": [
+      "NOT and AND",
+      "AND and OR",
+      "NAND and NOR",
+      "XOR and XNOR"
+    ],
+    "optsUz": [
+      "NOT va AND",
+      "AND va OR",
+      "NAND va NOR",
+      "XOR va XNOR"
+    ],
+    "answer": 2,
+    "expEn": "NAND and NOR are universal gates because any Boolean function (AND, OR, NOT, XOR, etc.) can be constructed using only NAND gates or only NOR gates.",
+    "expUz": "NAND va NOR universal mantiqiy elementlardir, chunki faqat NAND yoki faqat NOR elementlaridan foydalanib istalgan mantiqiy sxemani qurish mumkin."
+  },
+  {
+    "id": 28,
+    "secEn": "Digital Logic & Circuits",
+    "secUz": "Raqamli mantiq va sxemalar",
+    "qEn": "How many output lines does a 3-to-8 decoder have?",
+    "qUz": "3-to-8 dekoderda nechta chiqish liniyasi bor?",
+    "optsEn": [
+      "3",
+      "16",
+      "6",
+      "8"
+    ],
+    "optsUz": [
+      "3",
+      "16",
+      "6",
+      "8"
+    ],
+    "answer": 3,
+    "expEn": "An n-to-2ⁿ decoder converts n input bits into 2ⁿ unique output lines; for n = 3, 2³ = 8 outputs.",
+    "expUz": "n-to-2ⁿ dekoderda 3 ta kirish liniyasiga mos ravishda 2³ = 8 ta chiqish liniyasi bo‘ladi."
+  },
+  {
+    "id": 29,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "How many address lines are needed to address 4K (4096) memory locations?",
+    "qUz": "4K (4096) ta xotira manzilini adreslash uchun nechta manzil liniyasi kerak?",
+    "optsEn": [
+      "12",
+      "10",
+      "11",
+      "13"
+    ],
+    "optsUz": [
+      "12",
+      "10",
+      "11",
+      "13"
+    ],
+    "answer": 0,
+    "expEn": "4K = 4 × 1024 = 4096 = 2¹², so 12 address lines are required.",
+    "expUz": "4K = 4 × 1024 = 4096 = 2¹², demak 12 ta manzil liniyasi kerak bo‘ladi."
+  },
+  {
+    "id": 30,
+    "secEn": "Instructions & Addressing Modes",
+    "secUz": "Buyruqlar va adreslash usullari",
+    "qEn": "In indirect addressing mode, the address field of the instruction contains:",
+    "qUz": "Bilvosita (indirect) adreslashda buyruqning manzil maydonida nima bo'ladi?",
+    "optsEn": [
+      "The opcode",
+      "The address of the operand's address",
+      "The address of the operand",
+      "The operand itself"
+    ],
+    "optsUz": [
+      "Amal kodi (opcode)",
+      "Operand manzili saqlanadigan katak manzili",
+      "Operandning manzili",
+      "Operandning o'zi"
+    ],
+    "answer": 1,
+    "expEn": "In indirect addressing, the instruction points to a memory location (or register) that holds the effective address of the actual operand (like a pointer).",
+    "expUz": "Bilvosita (indirect) adreslashda buyruqdagi manzil bevosita operandni emas, balki operandning haqiqiy manzili yozilgan xotira katagini (ko‘rsatkichni) ko‘rsatadi."
+  },
+  {
+    "id": 31,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "Which register holds the instruction currently being executed?",
+    "qUz": "Ayni paytda bajarilayotgan buyruqni qaysi registr saqlaydi?",
+    "optsEn": [
+      "Program Counter",
+      "Instruction Register",
+      "Stack Pointer",
+      "Memory Address Register"
+    ],
+    "optsUz": [
+      "Program Counter",
+      "Instruction Register (IR)",
+      "Stack Pointer",
+      "Memory Address Register"
+    ],
+    "answer": 1,
+    "expEn": "Once fetched from memory, the current instruction is loaded into the Instruction Register (IR) for decoding and execution.",
+    "expUz": "Xotiradan o‘qib olingan joriy buyruq dekodlash va bajarish uchun Instruction Register (IR — buyruqlar registri) ga yuklanadi."
+  },
+  {
+    "id": 32,
+    "secEn": "Pipelining & Architecture",
+    "secUz": "Konveyer (Pipelining) va arxitektura",
+    "qEn": "Which of the following is a feature of RISC architecture?",
+    "qUz": "Quyidagilardan qaysi biri RISC arxitekturasining xususiyati?",
+    "optsEn": [
+      "Complex instructions",
+      "Variable instruction length",
+      "Very few registers",
+      "Fixed instruction length and simple instructions"
+    ],
+    "optsUz": [
+      "Murakkab buyruqlar",
+      "O'zgaruvchan buyruq uzunligi",
+      "Juda kam registrlar",
+      "Qat'iy buyruq uzunligi va oddiy buyruqlar"
+    ],
+    "answer": 3,
+    "expEn": "RISC (Reduced Instruction Set Computer) uses a small set of simple, fixed-length instructions that execute in a single clock cycle, paired with many registers.",
+    "expUz": "RISC (qisqartirilgan buyruqlar to‘plami) arxitekturasi bir xil qat’iy uzunlikdagi oddiy buyruqlar va ko‘p sonli registrlardan foydalanadi."
+  },
+  {
+    "id": 33,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "Which part of the CPU performs arithmetic and logical operations?",
+    "qUz": "Protsessorning arifmetik va mantiqiy amallarni bajaradigan qismi qaysi?",
+    "optsEn": [
+      "Cache",
+      "Register",
+      "Control Unit",
+      "ALU"
+    ],
+    "optsUz": [
+      "Cache",
+      "Registr",
+      "Boshqaruv qurilmasi (Control Unit)",
+      "ALU (Arifmetik-mantiqiy qurilma)"
+    ],
+    "answer": 3,
+    "expEn": "The ALU (Arithmetic Logic Unit) executes arithmetic (+, -, etc.) and bitwise logical (AND, OR, NOT, XOR) operations.",
+    "expUz": "ALU (Arithmetic Logic Unit) protsessorda barcha arifmetik (qo‘shish, ayirish) va mantiqiy (AND, OR, NOT) hisob-kitoblarni bajaradi."
+  },
+  {
+    "id": 34,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "Which of the following is a secondary storage device?",
+    "qUz": "Quyidagilardan qaysi biri ikkilamchi xotira qurilmasi?",
+    "optsEn": [
+      "Cache",
+      "Register",
+      "Solid-state drive (SSD)",
+      "RAM"
+    ],
+    "optsUz": [
+      "Cache",
+      "Registr",
+      "Qattiq holatli disk (SSD)",
+      "RAM"
+    ],
+    "answer": 2,
+    "expEn": "An SSD is non-volatile secondary storage used for long-term data retention, whereas registers, cache, and RAM are primary volatile memory.",
+    "expUz": "SSD ma’lumotlarni uzoq muddat saqlovchi doimiy (ikkilamchi) xotira qurilmasi; registr, cache va RAM esa birlamchi tezkor xotiralardir."
+  },
+  {
+    "id": 35,
+    "secEn": "Digital Logic & Circuits",
+    "secUz": "Raqamli mantiq va sxemalar",
+    "qEn": "Which logic gate gives output 1 only when all of its inputs are 1?",
+    "qUz": "Qaysi mantiqiy element faqat barcha kirishlari 1 bo'lganda 1 chiqaradi?",
+    "optsEn": [
+      "XOR",
+      "OR",
+      "NOR",
+      "AND"
+    ],
+    "optsUz": [
+      "XOR",
+      "OR",
+      "NOR",
+      "AND"
+    ],
+    "answer": 3,
+    "expEn": "The AND gate outputs 1 (TRUE) if and only if every input is 1.",
+    "expUz": "AND (mantiqiy ko‘paytirish) elementi faqat barcha kirish signallari 1 bo‘lgandagina 1 natija beradi."
+  },
+  {
+    "id": 36,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "When does a cache hit occur?",
+    "qUz": "Cache hit qachon yuz beradi?",
+    "optsEn": [
+      "Data is written to the disk",
+      "The CPU is idle",
+      "The required data is found in the cache",
+      "The required data is not in the cache"
+    ],
+    "optsUz": [
+      "Ma'lumot diskka yozilganda",
+      "Protsessor band bo'lmaganda",
+      "Kerakli ma'lumot cache'da topilganda",
+      "Kerakli ma'lumot cache'da topilmaganda"
+    ],
+    "answer": 2,
+    "expEn": "A cache hit occurs when the CPU requests data and finds it already stored in cache memory, avoiding slower RAM access.",
+    "expUz": "Cache hit — protsessor qidirayotgan ma’lumot darhol tezkor cache xotirasidan topilganda yuz beradi (aks holda cache miss bo‘ladi)."
+  },
+  {
+    "id": 37,
+    "secEn": "Instructions & Addressing Modes",
+    "secUz": "Buyruqlar va adreslash usullari",
+    "qEn": "Which addressing mode is used when the operand is given in the instruction itself?",
+    "qUz": "Operand buyruqning o'zida berilganda qaysi adreslash usuli ishlatiladi?",
+    "optsEn": [
+      "Indirect",
+      "Direct",
+      "Register",
+      "Immediate"
+    ],
+    "optsUz": [
+      "Indirect",
+      "Direct",
+      "Register",
+      "Immediate (Bevosita)"
+    ],
+    "answer": 3,
+    "expEn": "In Immediate addressing mode (e.g., MOV AX, 5), the constant value (operand) is embedded directly inside the instruction.",
+    "expUz": "Immediate (bevosita) adreslash usulida (masalan, MOV AX, 5) operand qiymati xotira manzili sifatida emas, buyruqning o‘zida to‘g‘ridan-to‘g‘ri beriladi."
+  },
+  {
+    "id": 38,
+    "secEn": "Data Representation",
+    "secUz": "Ma'lumotlarni tasvirlash",
+    "qEn": "What is the binary equivalent of decimal 13?",
+    "qUz": "O'nlik 13 sonining ikkilik ko'rinishi qanday?",
+    "optsEn": [
+      "1101",
+      "1110",
+      "1011",
+      "1001"
+    ],
+    "optsUz": [
+      "1101",
+      "1110",
+      "1011",
+      "1001"
+    ],
+    "answer": 0,
+    "expEn": "13 = 8 + 4 + 0 + 1 = 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 1101₂.",
+    "expUz": "13 = 8 + 4 + 0 + 1 = 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 1101₂."
+  },
+  {
+    "id": 39,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "A microprogrammed control unit stores its microinstructions in:",
+    "qUz": "Mikrodasturli boshqaruv qurilmasi mikrobuyruqlarni qayerda saqlaydi?",
+    "optsEn": [
+      "Cache memory",
+      "Hard disk",
+      "Control memory",
+      "Main memory"
+    ],
+    "optsUz": [
+      "Cache xotirada",
+      "Qattiq diskda",
+      "Boshqaruv xotirasida (control memory)",
+      "Asosiy xotirada"
+    ],
+    "answer": 2,
+    "expEn": "A microprogrammed control unit stores microprograms/microinstructions inside a dedicated high-speed ROM/memory called Control Memory.",
+    "expUz": "Mikrodasturli boshqaruv qurilmasi mikrobuyruqlarni protsessor ichidagi maxsus tezkor boshqaruv xotirasida (Control Memory) saqlaydi."
+  },
+  {
+    "id": 40,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "Micro-operations are operations performed on data stored in:",
+    "qUz": "Mikrooperatsiyalar qayerda saqlanayotgan ma'lumotlar ustida bajariladi?",
+    "optsEn": [
+      "Registers",
+      "Printer buffer",
+      "Optical disc",
+      "Hard disk"
+    ],
+    "optsUz": [
+      "Registrlarda",
+      "Printer buferida",
+      "Optik diskda",
+      "Qattiq diskda"
+    ],
+    "answer": 0,
+    "expEn": "Micro-operations (shift, clear, load, increment) are elementary operations executed directly on data held inside CPU registers.",
+    "expUz": "Mikrooperatsiyalar (siljitish, tozalash, yuklash, oshirish) to‘g‘ridan-to‘g‘ri protsessor registrlarida saqlanayotgan ma’lumotlar ustida bajariladi."
+  },
+  {
+    "id": 41,
+    "secEn": "Pipelining & Architecture",
+    "secUz": "Konveyer (Pipelining) va arxitektura",
+    "qEn": "A pipeline hazard caused by an instruction needing the result of a previous one is called:",
+    "qUz": "Buyruqqa oldingi buyruq natijasi kerak bo'lgani sababli yuzaga keladigan pipeline hazard nima deyiladi?",
+    "optsEn": [
+      "Data hazard",
+      "Structural hazard",
+      "Memory leak",
+      "Control hazard"
+    ],
+    "optsUz": [
+      "Data hazard (Ma'lumotlar mojarosi)",
+      "Structural hazard",
+      "Memory leak",
+      "Control hazard"
+    ],
+    "answer": 0,
+    "expEn": "A Data hazard occurs when an instruction depends on the result of a prior instruction still in the pipeline (e.g., Read-After-Write / RAW dependency).",
+    "expUz": "Data hazard — konveyerdagi keyingi buyruq hali hisoblab tugatilmagan oldingi buyruq natijasiga bog‘liq bo‘lib qolganda yuzaga keladigan to‘siq."
+  },
+  {
+    "id": 42,
+    "secEn": "Digital Logic & Circuits",
+    "secUz": "Raqamli mantiq va sxemalar",
+    "qEn": "Which circuit is used to store one bit of data?",
+    "qUz": "Bir bit ma'lumotni saqlash uchun qaysi sxema ishlatiladi?",
+    "optsEn": [
+      "Flip-flop",
+      "Decoder",
+      "Multiplexer",
+      "Half adder"
+    ],
+    "optsUz": [
+      "Flip-flop (Trigger)",
+      "Dekoder",
+      "Multipleksor",
+      "Yarim summator"
+    ],
+    "answer": 0,
+    "expEn": "A flip-flop is a bistable sequential logic circuit capable of storing 1 bit (0 or 1) of state information.",
+    "expUz": "Trigger (Flip-flop) — ikkita barqaror holatga ega bo‘lgan va 1 bit (0 yoki 1) ma’lumotni eslab qoladigan asosiy xotira elementi."
+  },
+  {
+    "id": 43,
+    "secEn": "Pipelining & Architecture",
+    "secUz": "Konveyer (Pipelining) va arxitektura",
+    "qEn": "Which of the following is a feature of CISC architecture?",
+    "qUz": "Quyidagilardan qaysi biri CISC arxitekturasining xususiyati?",
+    "optsEn": [
+      "A large set of complex instructions",
+      "A very small instruction set",
+      "Only fixed-length instructions",
+      "Memory access only through load and store"
+    ],
+    "optsUz": [
+      "Murakkab buyruqlarning katta to'plami",
+      "Juda kichik buyruqlar to'plami",
+      "Faqat qat'iy uzunlikdagi buyruqlar",
+      "Xotiraga faqat load va store orqali murojaat"
+    ],
+    "answer": 0,
+    "expEn": "CISC (Complex Instruction Set Computer, e.g., x86) features a large repertoire of complex, variable-length instructions that can perform multi-step tasks.",
+    "expUz": "CISC (masalan, x86) arxitekturasi murakkab va o‘zgaruvchan uzunlikdagi buyruqlarning katta to‘plamiga ega bo‘lib, bitta buyruq bir nechta amalni bajara oladi."
+  },
+  {
+    "id": 44,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "A stack works on which principle?",
+    "qUz": "Stek qaysi tamoyil asosida ishlaydi?",
+    "optsEn": [
+      "Random access",
+      "FIFO",
+      "LIFO",
+      "Round Robin"
+    ],
+    "optsUz": [
+      "Random access",
+      "FIFO",
+      "LIFO (Oxirgi kirgan — birinchi chiqadi)",
+      "Round Robin"
+    ],
+    "answer": 2,
+    "expEn": "A stack operates on LIFO (Last-In, First-Out): the most recently pushed item is the first one popped.",
+    "expUz": "Stek LIFO (Last-In, First-Out — oxirgi kirgan birinchi chiqadi) tamoyili asosida ishlaydi: eng oxirgi qo‘yilgan element birinchi olinadi."
+  },
+  {
+    "id": 45,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "Which register points to the top of the stack?",
+    "qUz": "Qaysi registr stek cho'qqisini ko'rsatadi?",
+    "optsEn": [
+      "Index Register",
+      "Instruction Register",
+      "Stack Pointer",
+      "Program Counter"
+    ],
+    "optsUz": [
+      "Index Register",
+      "Instruction Register",
+      "Stack Pointer (SP)",
+      "Program Counter"
+    ],
+    "answer": 2,
+    "expEn": "The Stack Pointer (SP) stores the memory address of the current top element of the stack.",
+    "expUz": "Stack Pointer (SP — stek ko‘rsatkichi) xotiradagi stekning eng yuqori (cho‘qqi) elementi manzilini saqlaydi."
+  },
+  {
+    "id": 46,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "The instruction cycle consists of which steps?",
+    "qUz": "Buyruq sikli (instruction cycle) qaysi bosqichlardan iborat?",
+    "optsEn": [
+      "Load, Compile, Run",
+      "Input, Process, Output",
+      "Read, Write, Store",
+      "Fetch, Decode, Execute"
+    ],
+    "optsUz": [
+      "Load, Compile, Run",
+      "Input, Process, Output",
+      "Read, Write, Store",
+      "Fetch, Decode, Execute (O‘qish, Dekodlash, Bajarish)"
+    ],
+    "answer": 3,
+    "expEn": "The basic CPU instruction cycle consists of Fetch (get instruction from memory), Decode (interpret opcode), and Execute (perform the operation).",
+    "expUz": "Protsessorning asosiy buyruq sikli Fetch (xotiradan o‘qish), Decode (buyruqni tahlil qilish/dekodlash) va Execute (bajarish) bosqichlaridan iborat."
+  },
+  {
+    "id": 47,
+    "secEn": "I/O & Bus Systems",
+    "secUz": "Kiritish-chiqarish (I/O) va shinalar",
+    "qEn": "The width of the data bus mainly determines:",
+    "qUz": "Ma'lumot shinasining kengligi asosan nimani belgilaydi?",
+    "optsEn": [
+      "The number of bits transferred at one time",
+      "The clock frequency",
+      "The number of instructions in a program",
+      "The number of memory locations"
+    ],
+    "optsUz": [
+      "Bir vaqtda uzatiladigan bitlar sonini",
+      "Takt chastotasini",
+      "Dasturdagi buyruqlar sonini",
+      "Xotira manzillari sonini"
+    ],
+    "answer": 0,
+    "expEn": "Data bus width (e.g., 32-bit or 64-bit) determines how many bits can travel simultaneously in a single bus transfer.",
+    "expUz": "Ma’lumot shinasining kengligi (masalan, 32-bit yoki 64-bit) bir vaqtning o‘zida parallel ravishda nechta bit ma’lumot uzatilishini belgilaydi."
+  },
+  {
+    "id": 48,
+    "secEn": "Pipelining & Architecture",
+    "secUz": "Konveyer (Pipelining) va arxitektura",
+    "qEn": "In the Von Neumann architecture, where are programs and data stored?",
+    "qUz": "Fon Neyman arxitekturasida dastur va ma'lumotlar qayerda saqlanadi?",
+    "optsEn": [
+      "Only in registers",
+      "In the ALU",
+      "In separate memories",
+      "In the same memory"
+    ],
+    "optsUz": [
+      "Faqat registrlarda",
+      "ALU ichida",
+      "Alohida xotiralarda",
+      "Bitta umumiy xotirada"
+    ],
+    "answer": 3,
+    "expEn": "Von Neumann architecture uses a single shared main memory and shared bus to store both program instructions and data.",
+    "expUz": "Fon Neyman arxitekturasida dastur buyruqlari ham, ma’lumotlar ham bitta umumiy asosiy xotirada saqlanadi va bitta shina orqali uzatiladi."
+  },
+  {
+    "id": 49,
+    "secEn": "CPU & Registers",
+    "secUz": "Protsessor va registrlar",
+    "qEn": "Which unit generates the timing and control signals in a computer?",
+    "qUz": "Kompyuterda vaqt va boshqaruv signallarini qaysi qurilma hosil qiladi?",
+    "optsEn": [
+      "ALU",
+      "Control Unit",
+      "Input Unit",
+      "Cache"
+    ],
+    "optsUz": [
+      "ALU",
+      "Control Unit (Boshqaruv qurilmasi)",
+      "Kiritish qurilmasi",
+      "Cache"
+    ],
+    "answer": 1,
+    "expEn": "The Control Unit (CU) directs all processor operations by generating synchronized timing and control signals.",
+    "expUz": "Control Unit (CU — boshqaruv qurilmasi) kompyuterning barcha qismlari ishini muvofiqlashtiruvchi vaqt va boshqaruv signallarini ishlab chiqaradi."
+  },
+  {
+    "id": 50,
+    "secEn": "Memory & Addressing",
+    "secUz": "Xotira va adreslash",
+    "qEn": "Which of the following is the fastest memory?",
+    "qUz": "Quyidagilardan qaysi xotira eng tezkor?",
+    "optsEn": [
+      "Hard disk",
+      "Register",
+      "Cache",
+      "RAM"
+    ],
+    "optsUz": [
+      "Hard disk",
+      "Register (Registr)",
+      "Cache",
+      "RAM"
+    ],
+    "answer": 1,
+    "expEn": "Memory hierarchy from fastest to slowest: CPU Registers > L1/L2/L3 Cache > Main Memory (RAM) > Secondary Storage (SSD/HDD).",
+    "expUz": "Xotira ierarxiyasida eng tezkori protsessor ichidagi Registrlar hisoblanadi (Registr > Cache > RAM > Hard disk)."
+  }
+];
+
+    const letters = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "sambhram_coa_quiz_v1";
+    const THEME_KEY = "sambhram_coa_theme";
+    const LANG_KEY = "sambhram_coa_lang";
+
+    let userAnswers = {};
+    try {
+      userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      userAnswers = {};
+    }
+
+    let peekedQuestions = {};
+    let currentTopic = "all";
+    let currentFilter = "all";
+    let langMode = "both";
+    try {
+      langMode = localStorage.getItem(LANG_KEY) || "both";
+    } catch (e) {
+      langMode = "both";
+    }
+
+    const quizList = document.getElementById("quizList");
+    const topicSelect = document.getElementById("topicSelect");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const correctCountEl = document.getElementById("correctCount");
+    const wrongCountEl = document.getElementById("wrongCount");
+    const progressFill = document.getElementById("progressFill");
+    const summaryCard = document.getElementById("summaryCard");
+    const finalScoreEl = document.getElementById("finalScore");
+    const finalDetailEl = document.getElementById("finalDetail");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Populate Topics
+    const uniqueSections = [];
+    questions.forEach(function(q) {
+      if (!uniqueSections.some(function(s) { return s.en === q.secEn; })) {
+        uniqueSections.push({ en: q.secEn, uz: q.secUz });
+      }
+    });
+
+    uniqueSections.forEach(function(sec) {
+      const opt = document.createElement("option");
+      opt.value = sec.en;
+      opt.textContent = sec.en + " — " + sec.uz;
+      topicSelect.appendChild(opt);
+    });
+
+    // Theme Setup
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY) ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {}
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Sync Language Buttons
+    document.querySelectorAll("[data-lang]").forEach(function(btn) {
+      btn.classList.toggle("active", btn.dataset.lang === langMode);
+      btn.addEventListener("click", function() {
+        langMode = btn.dataset.lang;
+        try { localStorage.setItem(LANG_KEY, langMode); } catch (e) {}
+        peekedQuestions = {};
+        document.querySelectorAll("[data-lang]").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderQuiz();
+      });
+    });
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers)); } catch (e) {}
+    }
+
+    function updateStats() {
+      const total = questions.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach(function(q) {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (userAnswers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      answeredCountEl.textContent = answered + "/" + total;
+      correctCountEl.textContent = "✓ " + correct;
+      wrongCountEl.textContent = "✕ " + wrong;
+      progressFill.style.width = ((answered / total) * 100) + "%";
+
+      if (answered === total) {
+        const pct = Math.round((correct / total) * 100);
+        finalScoreEl.textContent = pct + "%";
+        finalDetailEl.textContent = "You answered " + correct + "/" + total + " correctly (" + wrong + " wrong). • Siz " + total + " ta savoldan " + correct + " tasiga to‘g‘ri javob berdingiz.";
+        summaryCard.classList.add("visible");
+      } else {
+        summaryCard.classList.remove("visible");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuiz() {
+      quizList.innerHTML = "";
+
+      const filtered = questions.filter(function(q) {
+        const matchTopic = currentTopic === "all" || q.secEn === currentTopic;
+        const ans = userAnswers[q.id];
+        if (!matchTopic) return false;
+        if (currentFilter === "unanswered") return ans === undefined;
+        if (currentFilter === "wrong") return ans !== undefined && ans !== q.answer;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        quizList.innerHTML = '<div class="empty-state">No questions in this filter. / Bu bo‘limda savollar yo‘q.</div>';
+        return;
+      }
+
+      filtered.forEach(function(q) {
+        const chosen = userAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === q.answer;
+        const isPeeked = !!peekedQuestions[q.id];
+
+        const showEn = langMode === "both" || langMode === "en" || isPeeked;
+        const showUz = langMode === "both" || langMode === "uz" || isPeeked;
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = "q-" + q.id;
+
+        const badgeText = langMode === "uz" ? q.secUz : q.secEn;
+        const peekBtnHtml = langMode !== "both"
+          ? '<button class="peek-btn" data-peek="' + q.id + '">' + (isPeeked ? "Hide translation" : (langMode === "en" ? "🇺🇿 Tarjima" : "🇬🇧 English")) + '</button>'
+          : "";
+
+        let questionHtml = "";
+        if (showEn && showUz) {
+          questionHtml =
+            '<div class="q-block">' +
+              '<div class="q-title-en">Q' + q.id + '. ' + escapeHtml(q.qEn) + '</div>' +
+              '<div class="q-title-uz">' + escapeHtml(q.qUz) + '</div>' +
+            '</div>';
+        } else if (showEn) {
+          questionHtml = '<div class="q-block"><div class="q-title-en">Q' + q.id + '. ' + escapeHtml(q.qEn) + '</div></div>';
+        } else {
+          questionHtml = '<div class="q-block"><div class="q-title-en">Q' + q.id + '. ' + escapeHtml(q.qUz) + '</div></div>';
+        }
+
+        const optionsHtml = q.optsEn.map(function(optEnText, idx) {
+          const optUzText = q.optsUz[idx];
+          const safeEn = escapeHtml(optEnText);
+          const safeUz = escapeHtml(optUzText);
+          let cls = "option-btn";
+          if (isAnswered) {
+            if (idx === q.answer) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+            else cls += " dimmed";
+          }
+
+          let innerOpt = "";
+          if (showEn && showUz && optEnText !== optUzText) {
+            innerOpt =
+              '<span class="opt-content">' +
+                '<span class="opt-en">' + safeEn + '</span>' +
+                '<span class="opt-uz">' + safeUz + '</span>' +
+              '</span>';
+          } else {
+            innerOpt = '<span class="opt-en">' + (showEn ? safeEn : safeUz) + '</span>';
+          }
+
+          return (
+            '<button class="' + cls + '" data-qid="' + q.id + '" data-idx="' + idx + '" ' + (isAnswered ? "disabled" : "") + '>' +
+              '<span class="opt-letter">' + letters[idx] + '</span>' +
+              innerOpt +
+            '</button>'
+          );
+        }).join("");
+
+        let expHtml = "";
+        if (isAnswered) {
+          const safeAns = escapeHtml(q.optsEn[q.answer]);
+          const headerText = isCorrect
+            ? "✓ Correct! / To‘g‘ri javob!"
+            : "✕ Wrong. Correct answer / To‘g‘ri javob: " + letters[q.answer] + ") " + safeAns;
+
+          expHtml =
+            '<div class="explanation ' + (isCorrect ? "is-correct" : "is-wrong") + '">' +
+              '<div class="exp-header ' + (isCorrect ? "ok" : "bad") + '">' + headerText + '</div>' +
+              '<div class="exp-lang-row">' +
+                '<div class="exp-item"><span class="lang-tag">EN</span><span>' + escapeHtml(q.expEn) + '</span></div>' +
+                '<div class="exp-item"><span class="lang-tag">UZ</span><span>' + escapeHtml(q.expUz) + '</span></div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        card.innerHTML =
+          '<div class="q-header">' +
+            '<span class="q-badge">' + badgeText + '</span>' +
+            '<div class="q-header-right">' +
+              peekBtnHtml +
+              '<span class="q-num">Q' + q.id + '</span>' +
+            '</div>' +
+          '</div>' +
+          questionHtml +
+          '<div class="options">' + optionsHtml + '</div>' +
+          expHtml;
+
+        quizList.appendChild(card);
+      });
+    }
+
+    // Event Delegation for Answer & Peek Buttons
+    quizList.addEventListener("click", function(e) {
+      const peekBtn = e.target.closest(".peek-btn");
+      if (peekBtn) {
+        const qid = Number(peekBtn.dataset.peek);
+        peekedQuestions[qid] = !peekedQuestions[qid];
+        renderQuiz();
+        return;
+      }
+
+      const btn = e.target.closest(".option-btn");
+      if (!btn || btn.disabled) return;
+
+      const qid = Number(btn.dataset.qid);
+      const idx = Number(btn.dataset.idx);
+
+      userAnswers[qid] = idx;
+      saveState();
+      updateStats();
+      renderQuiz();
+    });
+
+    // Topic Filter
+    topicSelect.addEventListener("change", function(e) {
+      currentTopic = e.target.value;
+      renderQuiz();
+    });
+
+    // Status Filter Buttons
+    document.querySelectorAll("[data-filter]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll("[data-filter]").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderQuiz();
+      });
+    });
+
+    // Reset All
+    function resetAll() {
+      userAnswers = {};
+      peekedQuestions = {};
+      saveState();
+      currentFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      updateStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+    document.getElementById("resetAllFromSummary").addEventListener("click", resetAll);
+
+    // Retry Wrong Answers Only
+    document.getElementById("retryWrongBtn").addEventListener("click", function() {
+      questions.forEach(function(q) {
+        if (userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.answer) {
+          delete userAnswers[q.id];
+        }
+      });
+      saveState();
+      currentFilter = "unanswered";
+      document.querySelectorAll("[data-filter]").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.filter === "unanswered");
+      });
+      updateStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Init
+    updateStats();
+    renderQuiz();
+  </script>
+</body>
+</html>
